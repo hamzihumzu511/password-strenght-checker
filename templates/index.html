@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Strength Checker</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="card">
+  <h1>🔐 Password Strength Checker</h1>
+  <p class="sub">A Decision Tree trained on ~669,000 passwords predicts your password strength as you type.</p>
+
+  <div class="lock" id="lock" aria-hidden="true">
+    <div class="shackle"></div>
+    <div class="body"><span class="eye"></span><span class="eye"></span><span class="mouth" id="mouth"></span></div>
+  </div>
+  <div class="msg" id="msg">Type a password. I promise not to judge... much. 😏</div>
+
+  <div class="input-row">
+    <input id="pw" type="password" placeholder="Enter a password" autocomplete="off" autofocus>
+    <button id="toggle" type="button">Show</button>
+  </div>
+  <div class="bar"><div id="fill"></div></div>
+
+  <div class="result" id="result" hidden>
+    <span class="label">Prediction</span>
+    <span class="badge" id="badge"></span>
+    <span class="conf">Confidence: <b id="conf"></b></span>
+  </div>
+
+  <h3>Character analysis</h3>
+  <div class="grid">
+    <div><b id="f-lower">0</b><span>Lowercase<br><small>a-z</small></span></div>
+    <div><b id="f-upper">0</b><span>Uppercase<br><small>A-Z</small></span></div>
+    <div><b id="f-num">0</b><span>Numerical<br><small>0-9</small></span></div>
+    <div><b id="f-spec">0</b><span>Special<br><small>! @ # ...</small></span></div>
+    <div><b id="f-len">0</b><span>Length<br><small>total</small></span></div>
+  </div>
+
+  <h3>Model probabilities</h3>
+  <div class="prob"><span>Weak</span><div class="track"><i id="p-Weak" class="weak"></i></div><em id="v-Weak">0%</em></div>
+  <div class="prob"><span>Medium</span><div class="track"><i id="p-Medium" class="medium"></i></div><em id="v-Medium">0%</em></div>
+  <div class="prob"><span>Strong</span><div class="track"><i id="p-Strong" class="strong"></i></div><em id="v-Strong">0%</em></div>
+
+  <h3>Tips</h3>
+  <ul class="tips" id="tips">
+    <li data-k="len">12+ characters</li><li data-k="upper">Uppercase letter</li>
+    <li data-k="lower">Lowercase letter</li><li data-k="num">Number</li>
+    <li data-k="spec">Special symbol</li>
+  </ul>
+  <p class="foot">Your password is sent only to your own computer (localhost) and is never stored.</p>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
