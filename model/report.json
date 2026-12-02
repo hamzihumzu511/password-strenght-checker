@@ -1,0 +1,72 @@
+{
+  "raw_rows": 669879,
+  "after_nan_removal": 669879,
+  "garbage_removed": 1446,
+  "duplicates_removed": 0,
+  "clean_rows": 668433,
+  "class_distribution": {
+    "Weak": 121302,
+    "Medium": 573149,
+    "Strong": 97754
+  },
+  "synthetic_added": 130590,
+  "agreement_with_original_labels": 0.972,
+  "train_size": 633764,
+  "test_size": 158441,
+  "model_comparison": {
+    "Logistic Regression": {
+      "accuracy": 0.90931,
+      "train_seconds": 5.7
+    },
+    "Decision Tree": {
+      "accuracy": 1.0,
+      "train_seconds": 0.4
+    },
+    "Random Forest": {
+      "accuracy": 1.0,
+      "train_seconds": 9.4
+    }
+  },
+  "selected_model": "Decision Tree",
+  "test_accuracy": 1.0,
+  "classification_report": {
+    "Weak": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 24260.0
+    },
+    "Medium": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 114630.0
+    },
+    "Strong": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19551.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 158441.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 158441.0
+    }
+  },
+  "feature_importance": {
+    "uppercase": 0.0291,
+    "special": 0.0327,
+    "numeric": 0.0476,
+    "lowercase": 0.0627,
+    "length": 0.8278
+  }
+}
